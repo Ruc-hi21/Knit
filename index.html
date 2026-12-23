@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://*.supabase.co; base-uri 'none'; form-action 'none'">
+<title>A letter for you</title>
+<meta name="description" content="A knitted letter that opens, blooms into a rose, and drifts off into the stars.">
+<meta property="og:title" content="A letter for you">
+<meta property="og:description" content="Someone knitted you a letter. Open it.">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 28C4 19 3 13 5 9c3-5 9-4 11 1 2-5 8-6 11-1 2 4 1 10-11 19z' fill='%23a01c34'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mali:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<main id="night" hidden>
+  <canvas id="sky" aria-hidden="true"></canvas>
+  <button id="touch" type="button"><span class="sr" id="touch-label"></span></button>
+  <p id="hint" aria-live="polite"></p>
+  <div id="slot" hidden>
+    <article id="paper" tabindex="-1">
+      <h1 id="paper-to"></h1>
+      <div id="paper-body"></div>
+      <p id="paper-from"></p>
+    </article>
+  </div>
+  <button id="bloom" class="patch" type="button" hidden>Let it bloom</button>
+  <section id="ending" hidden>
+    <p id="ending-line"></p>
+    <p id="ending-expiry" hidden></p>
+    <div class="row">
+      <button id="again" class="patch pale" type="button">Read it again</button>
+      <a id="reply" class="patch" href="#write">Write a letter</a>
+    </div>
+  </section>
+  <nav id="night-nav"><a id="night-link" href="#desk">Your letters</a></nav>
+</main>
+
+<main id="desk" hidden>
+  <h1 class="yoke"><span class="sr">Write a letter</span><canvas id="yoke" aria-hidden="true"></canvas></h1>
+  <div class="lead">
+    <p>Knit someone a letter that opens, blooms into a rose, and ends in the stars.</p>
+    <a id="new" class="patch big" href="#write">Write a letter</a>
+    <p id="full" hidden>All five spots are taken. Delete a letter to write another.</p>
+  </div>
+  <section aria-labelledby="shelf-title">
+    <h2 id="shelf-title">Your letters</h2>
+    <p id="shelf-note"></p>
+    <ul id="shelf"></ul>
+  </section>
+</main>
+
+<main id="write" hidden>
+  <form id="form" class="felt" autocomplete="off">
+    <h1 id="write-title">Write a letter</h1>
+    <label for="f-to">Who is it for?</label>
+    <input id="f-to" name="to" maxlength="40" required aria-describedby="to-help">
+    <p id="to-help" class="help">Names up to 10 letters get knitted onto the envelope.</p>
+    <label for="f-body">Your letter</label>
+    <textarea id="f-body" name="body" maxlength="3000" rows="11" required></textarea>
+    <p id="count" class="help"></p>
+    <label for="f-from">Signed</label>
+    <input id="f-from" name="from" maxlength="40">
+    <p id="form-error" role="alert"></p>
+    <div class="row">
+      <button class="patch" type="submit">Save letter</button>
+      <button id="preview" class="patch pale" type="button">Preview</button>
+      <a href="#desk">Back to your letters</a>
+    </div>
+    <p class="help">Your letter is locked before it leaves this browser. We can’t read it, but anyone with the full link can. It disappears three weeks after you first save it.</p>
+  </form>
+</main>
+
+<dialog id="share" class="felt" aria-labelledby="share-title">
+  <h2 id="share-title"></h2>
+  <p id="share-note"></p>
+  <label for="share-link">Link</label>
+  <input id="share-link" readonly>
+  <div class="row">
+    <button id="copy" class="patch" type="button">Copy link</button>
+    <button id="send" class="patch pale" type="button">Send…</button>
+    <a id="share-open" href="">Open it</a>
+    <button id="share-close" class="plain" type="button">Close</button>
+  </div>
+</dialog>
+
+<dialog id="remove" class="felt" aria-labelledby="remove-title">
+  <h2 id="remove-title"></h2>
+  <p>The link will stop working. This can’t be undone.</p>
+  <p id="remove-error" role="alert"></p>
+  <div class="row">
+    <button id="remove-yes" class="patch" type="button">Delete letter</button>
+    <button id="remove-no" class="patch pale" type="button">Keep it</button>
+  </div>
+</dialog>
+
+<noscript>This letter needs JavaScript to open.</noscript>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
